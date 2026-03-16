@@ -5,8 +5,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.meet.backend.user.UserRepository;
 import com.meet.backend.user.User;
+import com.meet.backend.user.UserRepository;
 
 @RestController
 @RequestMapping("/login")
@@ -19,13 +19,11 @@ public class loginController {
 
     @PostMapping
     public String loginUser(@RequestBody User user) {
-        User existingUser = userRepository.findByUsername(user.getName());
+        User existingUser = userRepository.findByName(user.getName());
         if (existingUser != null && existingUser.getPassword().equals(user.getPassword())) {
             return "Login successful";
         } else {
             return "Invalid username or password";
         }
     }
-
-
 }
